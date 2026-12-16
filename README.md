@@ -76,7 +76,7 @@ El protocolo v1 está descrito en [docs/protocol.md](docs/protocol.md). Usa HTTP
 
 La clave guardada de un dispositivo vinculado nunca se sustituye por otra solo porque un anuncio de red use el mismo identificador. Si uno de los equipos perdió su clave, hay que desvincular el equipo anterior y vincularlo de nuevo. Para el primer vínculo en una red no confiable, usá QR: el emparejamiento por proximidad todavía requiere una verificación visual mutua para resistir a un intermediario activo. Un atacante que controle la red puede impedir o retransmitir conexiones, aunque no puede descifrar ni autenticar mensajes sin la clave del par.
 
-La publicación en las tiendas y la elección de licencia del proyecto se decidirán por separado.
+La publicación en las tiendas se decidirá por separado.
 
 ## Interfaz
 
@@ -119,3 +119,7 @@ Los paquetes se guardan por commit en `build/deploy/cache` y se verifican sus ha
 En Android, tocar un archivo recibido o **Abrir con** abre el selector de aplicaciones compatibles con permiso de lectura del archivo. Las acciones muestran su nombre: **Abrir con** y **Compartir** (icono de compartir); en escritorio se muestra **Exportar**. Los archivos tienen iconos según su extensión: video, imagen, audio, PDF, documento, planilla, presentación, comprimido o código. Un formato o códec no soportado por el reproductor puede seguir necesitando otra aplicación; LanLink no modifica ni convierte el video original.
 
 Si Android no se descubre automáticamente, en Terminal el script pide la dirección **IP:puerto**, la verifica contra la identidad del teléfono y la guarda en `~/.config/lanlink/deploy.json` (permisos solo para el usuario). Siempre intenta el descubrimiento antes de reutilizar esa dirección; si cambia la red, podés ingresar la nueva. `--android IP:puerto` permite actualizarla directamente y `--config /ruta/config.json` cambia el archivo local. No se guarda ningún código de vinculación ni clave ADB. Si cambiás de teléfono, `--android-serial SERIAL` selecciona explícitamente la nueva identidad para evitar instalar por error en otro dispositivo que reutilice la misma IP.
+
+## Licencia
+
+El código original de LanLink se distribuye bajo la [licencia MIT](LICENSE). Las dependencias y los recursos de terceros conservan sus respectivas licencias.
